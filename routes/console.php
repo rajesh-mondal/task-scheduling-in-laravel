@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\BirthdayReminderJob;
+use App\Jobs\SalesReportMailerJob;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -28,3 +29,6 @@ Schedule::call( function () {
 
 Schedule::job( new BirthdayReminderJob )->everyMinute()->name( "everyone" );
 Schedule::job( new BirthdayReminderJob( "Rajesh" ) )->everyMinute()->name( "only for Rajesh" );
+
+// Schedule::job( new SalesReportMailerJob )->everyMinute()->runInBackground();
+Schedule::job( new SalesReportMailerJob )->everyMinute()->withoutOverlapping();

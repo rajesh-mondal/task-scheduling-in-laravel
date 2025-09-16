@@ -27,6 +27,13 @@ Schedule::call( function () {
 // ->sundays()->everyTenMinutes()->between( '8:00', '10:00' );
 // ->sundays()->at( '10:00' );
 
+$date = date( "m-d-y", time() );
+//mysqldump -u root -p -h 127.0.0.1 dbinfo > filename-{$date}.sql
+//tar -zcf filename-{$date}.tar.gz filename-{$date}.sql
+//rm filename-{$date}.sql
+
+// Schedule::exec('rm -rf /tmp/rubbish/*')->everyMinute();
+
 Schedule::job( new BirthdayReminderJob )->everyMinute()->name( "everyone" );
 Schedule::job( new BirthdayReminderJob( "Rajesh" ) )->everyMinute()->name( "only for Rajesh" );
 
